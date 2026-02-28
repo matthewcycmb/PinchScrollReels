@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PinchScrollReels Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #111; color: #eee; font-family: sans-serif; overflow: hidden; }
+    video { width: 100%; display: block; transform: scaleX(-1); }
+    #status { position: absolute; bottom: 0; left: 0; right: 0; padding: 4px 8px;
+              background: rgba(0,0,0,0.7); font-size: 11px; color: #aaa; }
+    #flash { position: absolute; inset: 0; background: rgba(76,175,80,0.3);
+             pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+    #flash.on { opacity: 1; }
+    #log { position: absolute; top: 0; left: 0; right: 0; max-height: 50%;
+           overflow-y: auto; padding: 4px 8px; background: rgba(0,0,0,0.7);
+           font-size: 10px; color: #0f0; font-family: monospace; display: none; }
+    body.debug #log { display: block; }
+  </style>
+</head>
+<body>
+  <video id="video" autoplay playsinline muted></video>
+  <div id="flash"></div>
+  <div id="status">Initializing...</div>
+  <div id="log"></div>
+  <script src="tracker.js" type="module"></script>
+</body>
+</html>

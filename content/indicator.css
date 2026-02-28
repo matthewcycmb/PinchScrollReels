@@ -1,0 +1,83 @@
+/* --- Green indicator dot --- */
+
+#pinchscroll-indicator {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+  z-index: 2147483647;
+  cursor: default;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: pinchscroll-pulse 2s ease-in-out infinite;
+}
+
+#pinchscroll-indicator.pinchscroll-flash {
+  transform: scale(1.8);
+  box-shadow: 0 0 16px rgba(76, 175, 80, 0.9);
+  background: #66ff6a;
+}
+
+@keyframes pinchscroll-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* --- Tracker iframe overlay --- */
+
+#pinchscroll-tracker-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 180px;
+  z-index: 2147483647;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#pinchscroll-tracker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #1a1a1a;
+  color: #bbb;
+  font-size: 11px;
+  cursor: grab;
+  user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#pinchscroll-tracker-bar:active {
+  cursor: grabbing;
+}
+
+#pinchscroll-tracker-close {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+#pinchscroll-tracker-close:hover {
+  color: #fff;
+}
+
+#pinchscroll-tracker {
+  width: 100%;
+  height: 135px;
+  border: none;
+  display: block;
+  background: #000;
+}
